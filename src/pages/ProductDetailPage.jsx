@@ -45,6 +45,28 @@ export function ProductDetailPage({ slug }) {
               <p className="lead-text">{product.shortDescription}</p>
             </div>
           </div>
+
+          <dl className="spec-summary-strip" aria-label="Ringkasan teknis produk">
+            <div>
+              <dt>Status</dt>
+              <dd>{product.statusLabel}</dd>
+            </div>
+            <div>
+              <dt>Platform</dt>
+              <dd>{product.platforms.join(', ') || 'Sedang dipetakan'}</dd>
+            </div>
+            <div>
+              <dt>Lisensi & biaya</dt>
+              <dd>
+                {product.pricingLabel}
+                {product.licenseType ? ` · ${product.licenseType}` : ''}
+              </dd>
+            </div>
+            <div>
+              <dt>Rilis saat ini</dt>
+              <dd>{product.version || 'Belum ada rilis publik'}</dd>
+            </div>
+          </dl>
         </div>
       </section>
 

@@ -70,6 +70,26 @@ export function AcademyPage() {
             </div>
           </div>
 
+          {programs.length > 1 && (
+            <ol className="pathway-bar" aria-label="Alur progresi jalur belajar">
+              {programs.map((program, idx) => {
+                const isCurrent = program.slug === activeProgram?.slug;
+                return (
+                  <li key={program.slug} className={isCurrent ? 'pathway-step is-current' : 'pathway-step'}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedSlug(program.slug)}
+                      className="pathway-step-btn"
+                    >
+                      <span className="mono-tag">Tahap 0{idx + 1}</span>
+                      <strong>{program.programName}</strong>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+
           {activeProgram ? (
             <div className="syllabus-layout">
               <div className="track-selector" role="tablist" aria-label="Pilih jalur belajar">

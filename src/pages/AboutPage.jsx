@@ -21,6 +21,18 @@ export function AboutPage() {
         <div className="container roots-grid">
           <div className="roots-col">
             <h2>{content.storyHeading}</h2>
+            <div className="roots-diptych" aria-label="Dua akar makna Tani Code">
+              <div className="root-pillar">
+                <span className="mono-tag">Akar 01</span>
+                <h3>Tani</h3>
+                <p>Merawat proses dengan sabar, berpijak pada realitas kerja harian, dan bertumbuh konsisten.</p>
+              </div>
+              <div className="root-pillar">
+                <span className="mono-tag">Akar 02</span>
+                <h3>Code</h3>
+                <p>Ketelitian struktur perangkat lunak, logika jernih, dan sistem yang benar-benar dapat dipakai.</p>
+              </div>
+            </div>
             {content.storyParagraphs.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}

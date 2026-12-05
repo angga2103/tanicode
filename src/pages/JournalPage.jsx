@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Link, navigate } from '../components/Router';
 import { ContactBand } from '../components/ContactBand';
 import { ReadingProgressBar } from '../components/ReadingProgressBar';
-import { MarkdownContent } from '../utils/markdown';
+import { MarkdownContent, extractHeadings } from '../utils/markdown';
 import {
   getPublishedPosts,
   getPostBySlug,
@@ -54,6 +54,7 @@ export function JournalPage({ initialSlug = '' }) {
 
     const relatedPosts = getRelatedPosts(activeEntry, 2);
     const toneSlug = normalizeCategorySlug(activeEntry.category);
+    const headings = extractHeadings(activeEntry.body);
 
     return (
       <>
@@ -81,6 +82,19 @@ export function JournalPage({ initialSlug = '' }) {
               <h1>{activeEntry.title}</h1>
               <p className="lead-text">{activeEntry.summary}</p>
             </header>
+
+            {headings.length > 0 && (
+              <nav className="article-toc" aria-label="Daftar isi artikel">
+                <span className="mono-tag">Di dalam catatan ini</span>
+                <ul>
+                  {headings.map((h) => (
+                    <li key={h.id}>
+                      <a href={`#${h.id}`}>{h.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
 
             {activeEntry.coverImage && (
               <figure className="article-cover">
@@ -166,8 +180,30 @@ export function JournalPage({ initialSlug = '' }) {
 
       <section className="section-block">
         <div className="container">
+          {filteredEntries.length > 0 && selectedCategory === 'Semua' && (
+            <article className={`journal-featured-lead article-tone-${normalizeCategorySlug(filteredEntries[0].category)}`}>
+              <div className="journal-featured-meta">
+                <span className="mono-tag">Catatan pilihan · {filteredEntries[0].publicationDate}</span>
+                <span className="journal-topic">{filteredEntries[0].category}</span>
+                {filteredEntries[0].readTime && (
+                  <span className="article-readtime">{filteredEntries[0].readTime}</span>
+                )}
+              </div>
+              <h2>
+                <Link to={`/jurnal/${filteredEntries[0].slug}`}>{filteredEntries[0].title}</Link>
+              </h2>
+              <p className="lead-text">{filteredEntries[0].summary}</p>
+              <div className="journal-featured-foot">
+                <span className="article-readtime">Oleh {filteredEntries[0].author || 'Tim Tani Code'}</span>
+                <Link to={`/jurnal/${filteredEntries[0].slug}`} className="btn btn-slate-outline">
+                  Baca catatan lengkap
+                </Link>
+              </div>
+            </article>
+          )}
+
           <div className="journal-index">
-            {filteredEntries.map((entry) => (
+            {(selectedCategory === 'Semua' ? filteredEntries.slice(1) : filteredEntries).map((entry) => (
               <article key={entry.slug} className="journal-entry-row">
                 <div className="journal-entry-meta">
                   <time className="mono-tag" dateTime={entry.publicationDate}>

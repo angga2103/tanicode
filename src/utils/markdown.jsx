@@ -78,6 +78,25 @@ function renderInline(text, keyPrefix = 'in') {
   return tokens;
 }
 
+export function slugifyHeading(text) {
+  return String(text || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function extractHeadings(markdown = '') {
+  return String(markdown)
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .filter((line) => line.trim().startsWith('## '))
+    .map((line) => {
+      const text = line.trim().slice(3).trim();
+      return { text, id: slugifyHeading(text) };
+    });
+}
+
 /**
  * Safe, zero-HTML-injection Markdown renderer for Tani Code content.
  * Converts Markdown directly into React elements without dangerouslySetInnerHTML.
@@ -122,7 +141,12 @@ export function MarkdownContent({ content = '', className = 'md-content' }) {
       continue;
     }
     if (trimmed.startsWith('## ')) {
-      blocks.push(<h2 key={`h2-${i}`}>{renderInline(trimmed.slice(3), `h2-${i}`)}</h2>);
+      const headingText = trimmed.slice(3).trim();
+      blocks.push(
+        <h2 key={`h2-${i}`} id={slugifyHeading(headingText)}>
+          {renderInline(headingText, `h2-${i}`)}
+        </h2>
+      );
       i++;
       continue;
     }

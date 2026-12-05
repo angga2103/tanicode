@@ -21,8 +21,11 @@ export function HomePage() {
       <section className="home-hero">
         <div className="container home-hero-grid">
           <div className="home-hero-copy">
-            <p className="kicker">Studio perangkat lunak independen dan komunitas teknologi</p>
-            <h1>Teknologi yang membumi, dibangun untuk pekerjaan nyata.</h1>
+            <p className="kicker">
+              <span className="kicker-dot" aria-hidden="true" />
+              Studio perangkat lunak independen dan komunitas teknologi
+            </p>
+            <h1 className="hero-display">Teknologi yang membumi, dibangun untuk pekerjaan nyata.</h1>
             <p className="lead-text">
               Tani Code merancang perangkat lunak operasional untuk usaha dan lembaga sehari-hari —
               sambil membuka ruang belajar praktik dan kolaborasi yang jujur.
@@ -55,7 +58,7 @@ export function HomePage() {
 
       <section className="manifesto-band">
         <div className="container manifesto-grid">
-          <div className="manifesto-left">
+          <div className="manifesto-left manifesto-quote-block">
             <h2>{settings.supportingSlogan}</h2>
             <p className="manifesto-sub">{settings.primarySlogan}</p>
           </div>
@@ -103,6 +106,9 @@ export function HomePage() {
                     </span>
                     <span className="pricing-pill">{product.pricingLabel}</span>
                   </div>
+                  {product.platforms.length > 0 && (
+                    <span className="platform-inline">{product.platforms.join(' / ')}</span>
+                  )}
                 </div>
 
                 <div className="dossier-body">
@@ -116,6 +122,7 @@ export function HomePage() {
                 </div>
 
                 <div className="dossier-action">
+                  <span className="mono-tag">{product.features.length} fokus modul</span>
                   <ul className="mini-modules">
                     {product.features.slice(0, 3).map((feat) => (
                       <li key={feat.code || feat.title}>{feat.title}</li>
@@ -145,33 +152,42 @@ export function HomePage() {
 
           <div className="ecosystem-index">
             <div className="ecosystem-col">
-              <h3>Studio Layanan</h3>
-              <p>
-                Pendampingan pemetaan alur kerja, pengembangan aplikasi web maupun operasional, serta
-                perbaikan bertahap sistem yang sudah berjalan.
-              </p>
+              <div>
+                <span className="mono-tag">Ruang 01 / Studio</span>
+                <h3>Studio Layanan</h3>
+                <p>
+                  Pendampingan pemetaan alur kerja, pengembangan aplikasi web maupun operasional,
+                  serta perbaikan bertahap sistem yang sudah berjalan.
+                </p>
+              </div>
               <Link to="/layanan" className="inline-link">
                 Lihat layanan studio
               </Link>
             </div>
 
             <div className="ecosystem-col">
-              <h3>Akademi Praktik</h3>
-              <p>
-                Jalur belajar pemrograman yang berangkat dari studi kasus nyata: membaca masalah,
-                menyusun struktur kode, dan menguji hasilnya.
-              </p>
+              <div>
+                <span className="mono-tag">Ruang 02 / Akademi</span>
+                <h3>Akademi Praktik</h3>
+                <p>
+                  Jalur belajar pemrograman yang berangkat dari studi kasus nyata: membaca masalah,
+                  menyusun struktur kode, dan menguji hasilnya.
+                </p>
+              </div>
               <Link to="/akademi" className="inline-link">
                 Jelajahi jalur belajar
               </Link>
             </div>
 
             <div className="ecosystem-col">
-              <h3>Komunitas Terbuka</h3>
-              <p>
-                Ruang ramah bagi pembelajar, pengembang, dan pemilik usaha untuk bertanya, berbagi
-                catatan lapangan, dan berkolaborasi tanpa jarak.
-              </p>
+              <div>
+                <span className="mono-tag">Ruang 03 / Komunitas</span>
+                <h3>Komunitas Terbuka</h3>
+                <p>
+                  Ruang ramah bagi pembelajar, pengembang, dan pemilik usaha untuk bertanya, berbagi
+                  catatan lapangan, dan berkolaborasi tanpa jarak.
+                </p>
+              </div>
               <Link to="/komunitas" className="inline-link">
                 Kenali komunitas
               </Link>

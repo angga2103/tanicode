@@ -114,6 +114,31 @@ export function ContactPage() {
             </ul>
           </div>
 
+          {(settings.contactEmail || settings.whatsappNumber) && (
+            <div className="direct-channels-box">
+              <h2>Kanal komunikasi langsung</h2>
+              <div className="direct-channels-list">
+                {settings.contactEmail && (
+                  <a href={`mailto:${settings.contactEmail}`} className="direct-channel-item">
+                    <span className="mono-tag">Email resmi</span>
+                    <strong>{settings.contactEmail}</strong>
+                  </a>
+                )}
+                {settings.whatsappNumber && (
+                  <a
+                    href={`https://wa.me/${settings.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="direct-channel-item"
+                  >
+                    <span className="mono-tag">WhatsApp</span>
+                    <strong>+{settings.whatsappNumber}</strong>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+
           <div className="contact-local-box">
             <h3>Cara kerja formulir lokal</h3>
             {settings.contactEmail ? (
