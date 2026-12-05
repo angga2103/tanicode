@@ -1,0 +1,68 @@
+{
+  "headline": "Dari kebutuhan lapangan, menjadi sistem yang benar-benar dipakai.",
+  "lead": "Kami membantu pelaku usaha, sekolah, pesantren, dan tim kecil merancang perangkat lunak yang pas dengan cara kerja mereka. Ruang lingkup dan batasan selalu dibicarakan secara terbuka sebelum pengerjaan dimulai.",
+  "services": [
+    {
+      "id": "app-development",
+      "name": "Pengembangan aplikasi operasional",
+      "summary": "Membangun aplikasi web dan perangkat lunak operasional untuk pencatatan transaksi, persediaan, administrasi, maupun kebutuhan internal usaha.",
+      "deliverables": [
+        "Pemetaan alur pengguna dan ruang lingkup realistis",
+        "Kode yang terstruktur, terdokumentasi, dan mudah dirawat",
+        "Pengujian lintas perangkat sebelum dipakai di lapangan"
+      ]
+    },
+    {
+      "id": "workflow-digitalization",
+      "name": "Digitalisasi dan perapian alur kerja",
+      "summary": "Membantu usaha atau lembaga memindahkan proses manual yang tersebar di banyak catatan menjadi sistem kerja yang lebih konsisten.",
+      "deliverables": [
+        "Audit proses kerja harian yang sedang berjalan",
+        "Rancangan struktur data dan peran pengguna",
+        "Penerapan bertahap agar tim tidak kewalahan beradaptasi"
+      ]
+    },
+    {
+      "id": "technical-mentoring",
+      "name": "Pendampingan teknis dan perbaikan sistem",
+      "summary": "Diskusi arsitektur, peninjauan kode lama, perbaikan kendala operasional, dan pengembangan fitur lanjutan secara terukur.",
+      "deliverables": [
+        "Laporan temuan teknis yang mudah dipahami non-programmer",
+        "Prioritas perbaikan berdasarkan dampak ke operasional",
+        "Transfer pengetahuan agar tim internal ikut memahami sistemnya"
+      ]
+    }
+  ],
+  "workflowPhases": [
+    {
+      "step": "01",
+      "title": "Pemetaan masalah nyata",
+      "detail": "Kita mulai dengan mendengar kondisi harian, hambatan utama, dan siapa yang akan memakai sistem."
+    },
+    {
+      "step": "02",
+      "title": "Rancangan dan ruang lingkup",
+      "detail": "Menyepakati alur kerja, prioritas tahap awal, batas pengerjaan, serta jadwal yang masuk akal."
+    },
+    {
+      "step": "03",
+      "title": "Pengembangan bertahap",
+      "detail": "Membangun modul inti terlebih dahulu agar dapat dilihat, dicoba, dan dikoreksi sejak awal."
+    },
+    {
+      "step": "04",
+      "title": "Uji lapangan dan rawat",
+      "detail": "Memastikan sistem nyaman digunakan pada perangkat sehari-hari dan menyiapkan dokumentasi serah terima."
+    }
+  ],
+  "fitGood": [
+    "Membutuhkan aplikasi yang fokus menyelesaikan alur kerja nyata sehari-hari.",
+    "Menghargai proses komunikasi terbuka dan pengembangan bertahap.",
+    "Menginginkan perangkat lunak yang ringan, jelas, dan mudah dirawat jangka panjang."
+  ],
+  "fitNot": [
+    "Membutuhkan agensi besar dengan puluhan personel untuk tenggat sangat sempit sekaligus.",
+    "Hanya mengejar tampilan promosi sesaat tanpa perhatian pada alur penggunaan harian.",
+    "Menginginkan janji hasil instan tanpa proses pemetaan kebutuhan terlebih dahulu."
+  ]
+}

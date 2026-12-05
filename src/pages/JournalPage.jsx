@@ -1,0 +1,188 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { Link, navigate } from '../components/Router';
+import { ContactBand } from '../components/ContactBand';
+import { MarkdownContent } from '../utils/markdown';
+import {
+  getPublishedPosts,
+  getPostBySlug,
+  getRelatedPosts,
+  getPostCategories,
+} from '../services/contentRepository';
+import { NotFoundPage } from './NotFoundPage';
+
+function getQuerySlug() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('artikel') || '';
+}
+
+export function JournalPage({ initialSlug = '' }) {
+  const posts = getPublishedPosts();
+  const categories = getPostCategories();
+  const [selectedCategory, setSelectedCategory] = useState('Semua');
+
+  const resolvedSlug = initialSlug || getQuerySlug();
+
+  const filteredEntries = useMemo(() => {
+    if (selectedCategory === 'Semua') return posts;
+    return posts.filter((entry) => entry.category === selectedCategory);
+  }, [posts, selectedCategory]);
+
+  if (resolvedSlug) {
+    const activeEntry = getPostBySlug(resolvedSlug);
+    if (!activeEntry) {
+      return <NotFoundPage />;
+    }
+
+    const relatedPosts = getRelatedPosts(activeEntry, 2);
+
+    return (
+      <>
+        <article className="article-view">
+          <div className="container article-container">
+            <Link to="/jurnal" className="back-crumb">
+              <ArrowLeft size={16} aria-hidden="true" />
+              Kembali ke indeks jurnal
+            </Link>
+
+            <header className="article-header">
+              <div className="article-meta">
+                <time className="mono-tag" dateTime={activeEntry.publicationDate}>
+                  {activeEntry.publicationDate}
+                </time>
+                <span className="journal-topic">{activeEntry.category}</span>
+                {activeEntry.author && (
+                  <span className="article-readtime">{activeEntry.author}</span>
+                )}
+                {activeEntry.readTime && (
+                  <span className="article-readtime">{activeEntry.readTime}</span>
+                )}
+              </div>
+              <h1>{activeEntry.title}</h1>
+              <p className="lead-text">{activeEntry.summary}</p>
+            </header>
+
+            {activeEntry.coverImage && (
+              <figure className="article-cover">
+                <img
+                  src={activeEntry.coverImage}
+                  alt={activeEntry.title}
+                  loading="lazy"
+                />
+              </figure>
+            )}
+
+            <div className="article-body">
+              <MarkdownContent content={activeEntry.body} />
+            </div>
+
+            {activeEntry.updatedDate && activeEntry.updatedDate !== activeEntry.publicationDate && (
+              <p className="article-updated">
+                Terakhir diperbarui: <time dateTime={activeEntry.updatedDate}>{activeEntry.updatedDate}</time>
+              </p>
+            )}
+
+            <footer className="article-footer">
+              <Link to="/jurnal" className="btn btn-slate-outline">
+                Baca catatan lainnya
+              </Link>
+              <Link to="/kontak" className="inline-link">
+                Punya tanggapan atas tulisan ini? Mari berdiskusi
+              </Link>
+            </footer>
+
+            {relatedPosts.length > 0 && (
+              <section className="related-strip" aria-labelledby="related-posts-heading">
+                <h2 id="related-posts-heading">Catatan terkait lainnya</h2>
+                <div className="related-list">
+                  {relatedPosts.map((rel) => (
+                    <Link key={rel.slug} to={`/jurnal/${rel.slug}`} className="related-link">
+                      <time className="mono-tag" dateTime={rel.publicationDate}>
+                        {rel.publicationDate}
+                      </time>
+                      <strong>{rel.title}</strong>
+                      <span>{rel.category}</span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        </article>
+        <ContactBand />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <section className="journal-header">
+        <div className="container">
+          <div className="journal-header-top">
+            <div>
+              <h1>Jurnal dan catatan lapangan</h1>
+              <p className="lead-text">
+                Dokumentasi pemikiran, pelajaran teknis, dan refleksi proses membangun perangkat
+                lunak di Tani Code.
+              </p>
+            </div>
+          </div>
+
+          <div className="filter-group" role="group" aria-label="Filter kategori jurnal">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                className={selectedCategory === category ? 'filter-btn is-active' : 'filter-btn'}
+                aria-pressed={selectedCategory === category}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-block">
+        <div className="container">
+          <div className="journal-index">
+            {filteredEntries.map((entry) => (
+              <article key={entry.slug} className="journal-entry-row">
+                <div className="journal-entry-meta">
+                  <time className="mono-tag" dateTime={entry.publicationDate}>
+                    {entry.publicationDate}
+                  </time>
+                  <span className="journal-topic">{entry.category}</span>
+                  {entry.readTime && <span className="article-readtime">{entry.readTime}</span>}
+                </div>
+
+                <div className="journal-entry-content">
+                  <h2>
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/jurnal/${entry.slug}`)}
+                      className="journal-title-btn"
+                    >
+                      {entry.title}
+                    </button>
+                  </h2>
+                  <p>{entry.summary}</p>
+                  <Link to={`/jurnal/${entry.slug}`} className="inline-link">
+                    Baca tulisan lengkap
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ContactBand
+        title="Ingin menanggapi catatan atau berbagi pengalaman lapangan?"
+        description="Kami senang membaca perspektif pelaku usaha, pengajar, maupun sesama pengembang."
+        ctaLabel="Kirim tanggapan"
+      />
+    </>
+  );
+}

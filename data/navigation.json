@@ -1,0 +1,14 @@
+{
+  "primary": [
+    { "label": "Produk", "path": "/produk" },
+    { "label": "Layanan", "path": "/layanan" },
+    { "label": "Akademi", "path": "/akademi" },
+    { "label": "Komunitas", "path": "/komunitas" },
+    { "label": "Jurnal", "path": "/jurnal" },
+    { "label": "Tentang", "path": "/tentang" }
+  ],
+  "cta": {
+    "label": "Mulai diskusi",
+    "path": "/kontak"
+  }
+}

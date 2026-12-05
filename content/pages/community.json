@@ -1,0 +1,38 @@
+{
+  "headline": "Belajar dan membangun teknologi tidak harus berjalan sendiri.",
+  "lead": "Komunitas Tani Code adalah ruang berkumpul yang santai namun serius bagi siapa pun yang ingin memahami teknologi, mencoba membangun perangkat lunak, dan bertukar pengalaman dari dunia nyata.",
+  "discussionPanel": {
+    "title": "Ruang diskusi dan berbagi",
+    "paragraphs": [
+      "Tempat mengajukan pertanyaan teknis, mendiskusikan kebuntuan saat menulis kode, atau meminta masukan atas rancangan aplikasi yang sedang dikerjakan.",
+      "Komunitas ini dibangun secara organik — mengutamakan percakapan yang bermakna ketimbang keramaian sesaat."
+    ]
+  },
+  "collaborationPanel": {
+    "title": "Kolaborasi proyek terbuka",
+    "paragraphs": [
+      "Anggota dapat ikut mengeksplorasi studi kasus kecil, membantu pengujian antarmuka, menulis dokumentasi, atau berbagi perspektif dari kebutuhan usaha di sekitar mereka.",
+      "Dari proses bersama inilah banyak ide perbaikan produk dan materi Akademi lahir."
+    ]
+  },
+  "principlesHeading": "Suasana yang kami jaga bersama",
+  "principlesLead": "Empat kesepakatan sederhana agar ruang belajar tetap ramah, jujur, dan nyaman bagi pemula maupun praktisi.",
+  "principles": [
+    {
+      "title": "Bertanya tanpa sungkan",
+      "detail": "Semua orang pernah mulai dari tidak tahu. Pertanyaan mendasar dihargai sama besarnya dengan diskusi arsitektur tingkat lanjut."
+    },
+    {
+      "title": "Belajar dari praktik nyata",
+      "detail": "Diskusi diarahkan pada kode yang dicoba, kesalahan yang dibedah bersama, dan solusi yang benar-benar diuji."
+    },
+    {
+      "title": "Terbuka lintas latar belakang",
+      "detail": "Tidak hanya untuk programmer. Pemilik usaha, guru, pengelola pesantren, dan pelajar sama-sama punya suara."
+    },
+    {
+      "title": "Kolaboratif, bukan menggurui",
+      "detail": "Kita berbagi catatan pengalaman secara setara agar setiap orang bisa bertumbuh sesuai ritmenya masing-masing."
+    }
+  ]
+}

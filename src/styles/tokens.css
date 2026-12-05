@@ -1,0 +1,35 @@
+:root {
+  /* Core Tani Code Palette */
+  --color-olive: #536b45;
+  --color-olive-deep: #3f5334;
+  --color-slate: #26394b;
+  --color-slate-deep: #1c2b39;
+  --color-amber: #d99a38;
+  --color-amber-hover: #c5882a;
+  --color-ivory: #f3f1e9;
+  --color-charcoal: #252a27;
+
+  /* Controlled Tonal Surfaces */
+  --surface-paper: #faf9f5;
+  --surface-sage: #e8ece2;
+  --surface-amber-soft: #f5ebd7;
+  --ink-muted: #525c54;
+  --ink-on-dark: #f3f1e9;
+  --ink-on-dark-muted: #cbd5dd;
+
+  /* Structural Rules */
+  --border-hairline: rgba(37, 42, 39, 0.14);
+  --border-strong: rgba(37, 42, 39, 0.28);
+  --border-dark-subtle: rgba(243, 241, 233, 0.16);
+
+  /* Typography */
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --container-max: 1160px;
+  --container-pad: 24px;
+}

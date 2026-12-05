@@ -1,0 +1,4 @@
+/* Entry CSS kompatibilitas — gaya utama dipisah ke src/styles/ */
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/layout.css';

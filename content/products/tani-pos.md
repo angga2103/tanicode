@@ -1,0 +1,63 @@
+---
+name: "Tani POS"
+slug: "tani-pos"
+code: "TC-POS"
+shortDescription: "Fondasi sistem kasir dan operasional toko yang dirancang agar pencatatan transaksi, stok, dan laporan harian berjalan dalam satu alur yang rapi."
+category: "Retail & UMKM"
+productType: "Operational Application"
+targetUsers: "Warung, toko retail, kedai, dan pemilik UMKM yang membutuhkan pencatatan kasir serta stok lebih tertata."
+platforms:
+  - "Web"
+  - "Android"
+status: "In Development"
+stage: "Fondasi inti & alur operasional"
+pricingModel: "Free"
+licenseType: "Free to Download"
+licenseSummary: "Status lisensi final (gratis pakai atau skema komersial) akan dikonfirmasi bersama rilis publik pertama. Tidak semua aplikasi gratis Tani Code bersifat open source."
+version: ""
+releaseDate: ""
+fileSize: ""
+sha256: ""
+productIcon: ""
+coverImage: ""
+screenshots: []
+documentationUrl: ""
+demoUrl: ""
+githubRepoUrl: ""
+githubReleaseUrl: ""
+directDownloadUrl: ""
+installationInstructions: ""
+changelog: ""
+mainFeatures:
+  - code: "MOD-01"
+    title: "Kasir dan pencatatan transaksi"
+    detail: "Alur input barang, perhitungan total, kembalian, dan riwayat transaksi harian yang langsung terbaca."
+  - code: "MOD-02"
+    title: "Pengelolaan produk dan persediaan"
+    detail: "Pencatatan katalog barang, harga, serta pembaruan stok yang terhubung langsung dengan transaksi keluar."
+  - code: "MOD-03"
+    title: "Ringkasan penjualan dan operasional"
+    detail: "Rekap pemasukan harian dan pergerakan barang untuk membantu pemilik mengambil keputusan belanja stok."
+  - code: "MOD-04"
+    title: "Pengembangan bertahap dari lapangan"
+    detail: "Cakupan modul disusun bertahap mengikuti masukan nyata pengguna agar sistem tetap ringan digunakan."
+workflowSteps:
+  - id: "input"
+    label: "Transaksi Kasir"
+    sub: "Catat belanja & pembayaran"
+  - id: "stock"
+    label: "Sinkronisasi Stok"
+    sub: "Pembaruan jumlah persediaan"
+  - id: "report"
+    label: "Rekap Harian"
+    sub: "Ringkasan kas & barang keluar"
+note: "Saat ini berada pada tahap pengembangan aktif. Cakupan fitur dan kesiapan rilis akan diperbarui secara terbuka setelah audit kesiapan produk selesai."
+seoTitle: "Tani POS — Sistem Kasir & Operasional Toko | Tani Code"
+seoDescription: "Fondasi sistem kasir, stok, dan rekap harian untuk warung, toko retail, dan UMKM yang sedang dikembangkan oleh Tani Code."
+featured: true
+publicationStatus: "published"
+---
+
+Banyak usaha retail dan UMKM masih memisahkan catatan kasir, daftar barang, dan rekap harian di beberapa buku atau lembar kerja terpisah. **Tani POS** diarahkan untuk menyatukan alur operasional tersebut dalam antarmuka yang ringan dipahami kasir maupun pemilik usaha.
+
+Dirancang berangkat dari rutinitas harian warung, toko kelontong, kedai, dan usaha retail skala kecil-menengah yang membutuhkan pencatatan cepat tanpa kerumitan sistem enterprise.

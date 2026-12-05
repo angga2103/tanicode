@@ -1,0 +1,558 @@
+# Pages CMS configuration for Tani Code Website V2.2
+# Official reference: https://pagescms.org/docs/reference.md
+# Hosted service: https://app.pagescms.org/
+
+settings:
+  content:
+    merge: true
+
+media:
+  - name: products
+    label: Product Images
+    input: public/uploads/products
+    output: /uploads/products
+    categories: [image]
+    extensions: [png, jpg, jpeg, webp, svg]
+
+  - name: journal
+    label: Journal Images
+    input: public/uploads/journal
+    output: /uploads/journal
+    categories: [image]
+    extensions: [png, jpg, jpeg, webp, svg]
+
+  - name: academy
+    label: Academy Images
+    input: public/uploads/academy
+    output: /uploads/academy
+    categories: [image]
+    extensions: [png, jpg, jpeg, webp, svg]
+
+  - name: brand
+    label: Brand Media
+    input: public/uploads/brand
+    output: /uploads/brand
+    categories: [image]
+    extensions: [png, jpg, jpeg, webp, svg]
+
+content:
+  - name: products
+    label: Products
+    type: collection
+    path: content/products
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view:
+      fields: [name, category, status, pricingModel, publicationStatus]
+    fields:
+      - name: name
+        label: Product Name
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: "Huruf kecil, angka, dan tanda hubung (contoh: tani-pos)."
+      - name: code
+        label: Product Code
+        type: string
+        description: "Kode ringkas internal (contoh: TC-POS)."
+      - name: shortDescription
+        label: Short Description
+        type: text
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: productType
+        label: Product Type
+        type: string
+      - name: targetUsers
+        label: Target Users
+        type: text
+        required: true
+      - name: platforms
+        label: Platforms
+        type: select
+        required: true
+        options:
+          multiple: true
+          values: [Web, Android, Windows, macOS, Linux, iOS, CLI]
+      - name: status
+        label: Product Status
+        type: select
+        required: true
+        options:
+          values: [Concept, In Development, Beta, Live, Archived]
+      - name: stage
+        label: Current Stage Note
+        type: string
+      - name: pricingModel
+        label: Pricing Model
+        type: select
+        required: true
+        options:
+          values: [Free, Freemium, Paid]
+      - name: licenseType
+        label: License Type
+        type: select
+        description: Wajib diisi sebelum memublikasikan produk dengan tautan unduhan.
+        options:
+          values:
+            - Free to Download
+            - Free for Personal Use
+            - Free for Commercial Use
+            - Open-Source Software
+            - Proprietary Freeware
+            - Commercial License
+      - name: licenseSummary
+        label: License Explanation
+        type: text
+      - name: version
+        label: Version Number
+        type: string
+        description: "Contoh: 1.0.0 atau v1.0.0 (kosongkan jika belum ada rilis)."
+      - name: releaseDate
+        label: Release Date
+        type: date
+      - name: fileSize
+        label: Download File Size
+        type: string
+        description: "Contoh: 18.4 MB."
+      - name: sha256
+        label: SHA-256 Checksum
+        type: string
+        description: 64 karakter heksadesimal dari berkas rilis di GitHub Releases.
+      - name: productIcon
+        label: Product Icon
+        type: image
+        options:
+          media: products
+      - name: coverImage
+        label: Cover Image
+        type: image
+        options:
+          media: products
+      - name: screenshots
+        label: Screenshot Gallery
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Screenshot Image
+            type: image
+            options:
+              media: products
+          - name: caption
+            label: Caption
+            type: string
+      - name: documentationUrl
+        label: Documentation URL
+        type: string
+      - name: demoUrl
+        label: Demo URL
+        type: string
+      - name: githubRepoUrl
+        label: GitHub Repository URL
+        type: string
+      - name: githubReleaseUrl
+        label: GitHub Release URL
+        type: string
+      - name: directDownloadUrl
+        label: Direct Download Asset URL
+        type: string
+        description: Gunakan tautan aset GitHub Releases; jangan unggah APK/installer ke repo website.
+      - name: mainFeatures
+        label: Main Features
+        type: object
+        list: true
+        fields:
+          - name: code
+            label: Module Code
+            type: string
+          - name: title
+            label: Feature Title
+            type: string
+            required: true
+          - name: detail
+            label: Feature Detail
+            type: text
+      - name: installationInstructions
+        label: Installation Instructions (Markdown)
+        type: text
+      - name: changelog
+        label: Changelog (Markdown)
+        type: text
+      - name: note
+        label: Status Transparency Note
+        type: text
+      - name: seoTitle
+        label: SEO Title
+        type: string
+      - name: seoDescription
+        label: SEO Description
+        type: text
+      - name: featured
+        label: Featured Product
+        type: boolean
+        default: false
+      - name: publicationStatus
+        label: Publication Status
+        type: select
+        required: true
+        default: draft
+        options:
+          values: [draft, published]
+      - name: body
+        label: Full Description
+        type: rich-text
+
+  - name: posts
+    label: Journal Posts
+    type: collection
+    path: content/posts
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, category, publicationDate, status]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Behind the Build
+            - Code in Practice
+            - Product Journal
+            - From the Field
+      - name: coverImage
+        label: Cover Image
+        type: image
+        options:
+          media: journal
+      - name: author
+        label: Author
+        type: string
+        default: Tim Tani Code
+      - name: publicationDate
+        label: Publication Date
+        type: date
+        required: true
+      - name: updatedDate
+        label: Updated Date
+        type: date
+      - name: readTime
+        label: Estimated Read Time
+        type: string
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: draft
+        options:
+          values: [draft, published]
+      - name: featured
+        label: Featured Article
+        type: boolean
+        default: false
+      - name: seoTitle
+        label: SEO Title
+        type: string
+      - name: seoDescription
+        label: SEO Description
+        type: text
+      - name: body
+        label: Article Body
+        type: rich-text
+        required: true
+
+  - name: announcements
+    label: Announcements
+    type: collection
+    path: content/announcements
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, type, publicationDate, expirationDate, status]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: type
+        label: Announcement Type
+        type: select
+        options:
+          values: [Studio Update, Product Release, Academy, Community]
+      - name: publicationDate
+        label: Publication Date
+        type: date
+        required: true
+      - name: expirationDate
+        label: Expiration Date
+        type: date
+        description: Opsional. Setelah tanggal ini pengumuman otomatis tidak ditampilkan.
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: draft
+        options:
+          values: [draft, published]
+      - name: linkUrl
+        label: Optional Link URL
+        type: string
+      - name: linkLabel
+        label: Optional Link Label
+        type: string
+      - name: body
+        label: Content
+        type: rich-text
+
+  - name: academy
+    label: Academy Programs
+    type: collection
+    path: content/academy
+    format: yaml-frontmatter
+    filename: "{fields.slug}.md"
+    view:
+      fields: [programName, code, status, publicationStatus]
+    fields:
+      - name: programName
+        label: Program Name
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+      - name: code
+        label: Track Code
+        type: string
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: learningObjectives
+        label: Learning Objectives
+        type: string
+        list: true
+      - name: targetParticipants
+        label: Target Participants
+        type: text
+      - name: prerequisites
+        label: Prerequisites
+        type: text
+      - name: curriculum
+        label: Curriculum Topics
+        type: string
+        list: true
+      - name: practiceOutput
+        label: Practice Output
+        type: text
+      - name: duration
+        label: Duration
+        type: string
+      - name: deliveryFormat
+        label: Delivery Format
+        type: string
+      - name: status
+        label: Program Status
+        type: select
+        required: true
+        default: Planned
+        description: Jangan atur ke Active apabila program belum benar-benar dimulai.
+        options:
+          values: [Planned, Upcoming, Active, Completed, Archived]
+      - name: coverImage
+        label: Cover Image
+        type: image
+        options:
+          media: academy
+      - name: registrationUrl
+        label: Registration URL
+        type: string
+      - name: order
+        label: Display Order
+        type: number
+        default: 10
+      - name: publicationStatus
+        label: Publication Status
+        type: select
+        required: true
+        default: draft
+        options:
+          values: [draft, published]
+      - name: body
+        label: Program Description
+        type: rich-text
+
+  - name: site-settings
+    label: Site Settings
+    type: file
+    path: data/site-settings.json
+    format: json
+    fields:
+      - name: brandDescription
+        label: Brand Description
+        type: text
+      - name: contactEmail
+        label: Official Contact Email
+        type: string
+      - name: whatsappNumber
+        label: WhatsApp Number (international without +)
+        type: string
+      - name: socialLinks
+        label: Social Media URLs
+        type: object
+        fields:
+          - name: github
+            label: GitHub URL
+            type: string
+          - name: instagram
+            label: Instagram URL
+            type: string
+          - name: linkedin
+            label: LinkedIn URL
+            type: string
+          - name: youtube
+            label: YouTube URL
+            type: string
+      - name: footerDescription
+        label: Footer Description
+        type: text
+      - name: defaultSeoTitle
+        label: Default SEO Title
+        type: string
+        required: true
+      - name: defaultSeoDescription
+        label: Default SEO Description
+        type: text
+      - name: defaultSocialImage
+        label: Default Social Sharing Image
+        type: image
+        options:
+          media: brand
+
+  - name: services
+    label: Services
+    type: file
+    path: data/services.json
+    format: json
+    fields:
+      - name: headline
+        label: Headline
+        type: string
+        required: true
+      - name: lead
+        label: Lead Text
+        type: text
+      - name: services
+        label: Services List
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+          - name: name
+            label: Service Name
+            type: string
+            required: true
+          - name: summary
+            label: Summary
+            type: text
+          - name: deliverables
+            label: Deliverables
+            type: string
+            list: true
+      - name: fitGood
+        label: Cocok Jika Anda
+        type: string
+        list: true
+      - name: fitNot
+        label: Cari Alternatif Jika Anda
+        type: string
+        list: true
+
+  - name: about-page
+    label: About Page Content
+    type: file
+    path: content/pages/about.json
+    format: json
+    fields:
+      - name: headline
+        label: Headline
+        type: string
+        required: true
+      - name: lead
+        label: Lead Text
+        type: text
+      - name: storyHeading
+        label: Story Heading
+        type: string
+      - name: storyParagraphs
+        label: Story Paragraphs
+        type: text
+        list: true
+      - name: boundaryHeading
+        label: Studio Boundary Heading
+        type: string
+      - name: boundaryText
+        label: Studio Boundary Text
+        type: text
+
+  - name: community-page
+    label: Community Page Content
+    type: file
+    path: content/pages/community.json
+    format: json
+    fields:
+      - name: headline
+        label: Headline
+        type: string
+        required: true
+      - name: lead
+        label: Lead Text
+        type: text
+      - name: principlesHeading
+        label: Principles Heading
+        type: string
+      - name: principlesLead
+        label: Principles Lead
+        type: text
+      - name: principles
+        label: Community Principles
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: detail
+            label: Detail
+            type: text

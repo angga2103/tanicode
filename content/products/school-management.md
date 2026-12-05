@@ -1,0 +1,62 @@
+---
+name: "Sistem Manajemen Sekolah & Pesantren"
+slug: "school-management"
+code: "TC-EDU"
+shortDescription: "Rancangan sistem terpadu untuk membantu administrasi, data santri atau siswa, kehadiran, dan operasional harian sekolah maupun pesantren."
+category: "Pendidikan"
+productType: "Management System"
+targetUsers: "Sekolah, madrasah, pesantren, dan lembaga pendidikan yang membutuhkan sistem administrasi terstruktur."
+platforms:
+  - "Web"
+status: "Concept"
+stage: "Pemetaan struktur unit & modul inti"
+pricingModel: "Freemium"
+licenseType: "Free for Commercial Use"
+licenseSummary: "Model lisensi dan penerapan per lembaga akan diumumkan secara transparan saat memasuki tahap uji lapangan."
+version: ""
+releaseDate: ""
+fileSize: ""
+sha256: ""
+productIcon: ""
+coverImage: ""
+screenshots: []
+documentationUrl: ""
+demoUrl: ""
+githubRepoUrl: ""
+githubReleaseUrl: ""
+directDownloadUrl: ""
+installationInstructions: ""
+changelog: ""
+mainFeatures:
+  - code: "MOD-01"
+    title: "Pengelolaan data pokok dan administrasi"
+    detail: "Struktur data siswa atau santri, pengajar, kelas, dan arsip administratif dalam satu acuan."
+  - code: "MOD-02"
+    title: "Pencatatan kehadiran dan aktivitas"
+    detail: "Pemantauan kehadiran harian dan kegiatan pendidikan agar laporan ke pengelola lebih cepat disusun."
+  - code: "MOD-03"
+    title: "Pendekatan multi-peran dan multi-unit"
+    detail: "Pemisahan hak akses sesuai peran (pengelola, guru/ustadz, staf administrasi) pada masing-masing unit."
+  - code: "MOD-04"
+    title: "Arsitektur modul yang dapat bertumbuh"
+    detail: "Disiapkan agar lembaga dapat memulai dari modul paling mendesak terlebih dahulu, lalu menambah modul sesuai kesiapan."
+workflowSteps:
+  - id: "data"
+    label: "Data Unit & Kelas"
+    sub: "Struktur siswa, santri & peran"
+  - id: "activity"
+    label: "Kehadiran & Kegiatan"
+    sub: "Pencatatan rutin harian"
+  - id: "admin"
+    label: "Ringkasan Administrasi"
+    sub: "Laporan tertata lintas unit"
+note: "Ditampilkan secara terbuka sebagai proyek pengembangan, bukan klaim produk siap pakai. Terbuka untuk diskusi pemetaan kebutuhan bersama lembaga pendidikan."
+seoTitle: "Sistem Manajemen Sekolah & Pesantren — Tani Code"
+seoDescription: "Rancangan sistem administrasi, kehadiran, dan operasional multi-unit untuk sekolah, madrasah, dan pesantren oleh Tani Code."
+featured: true
+publicationStatus: "published"
+---
+
+Lembaga pendidikan dan pesantren umumnya menjalankan banyak unit kerja sekaligus: administrasi akademik, pengasuhan atau kepengurusan, kehadiran harian, serta pencatatan kegiatan. Proyek ini mengeksplorasi struktur sistem yang mampu menampung alur multi-unit tanpa memaksa lembaga mengubah seluruh kebiasaan baiknya.
+
+Berangkat dari kebutuhan sekolah dan pesantren yang ingin merapikan arsip administrasi serta koordinasi antar-unit dalam satu basis data yang lebih mudah ditelusuri.

@@ -1,0 +1,40 @@
+{
+  "kicker": "Tentang Tani Code",
+  "headline": "Membumi di akar, jelas di kode.",
+  "lead": "Tani Code adalah studio perangkat lunak independen dan komunitas teknologi yang percaya bahwa solusi digital terbaik lahir dari pemahaman terhadap kehidupan dan pekerjaan nyata.",
+  "storyHeading": "Mengapa bernama Tani Code?",
+  "storyParagraphs": [
+    "Kata Tani membawa semangat merawat proses. Menanam membutuhkan kesabaran, pengamatan terhadap tanah dan musim, serta kesediaan merawat secara konsisten agar hasilnya bermanfaat dalam jangka panjang.",
+    "Kata Code mewakili ketelitian teknis: menerjemahkan gagasan dan kebutuhan manusia menjadi struktur perangkat lunak yang rapi, dapat diuji, dan benar-benar bekerja.",
+    "Kami mempertemukan keduanya dalam semboyan Cultivated with care. Built to grow. — teknologi yang dirawat dengan kepedulian dan dirancang untuk bertumbuh bersama penggunanya."
+  ],
+  "boundaryHeading": "Posisi dan batasan studio",
+  "boundaryText": "Tani Code beroperasi sebagai studio independen yang memilih pertumbuhan sehat dan terukur. Kami tidak memasang klaim statistik fiktif atau memamerkan produk yang belum jelas ruang lingkupnya.",
+  "traits": [
+    {
+      "name": "Grounded",
+      "idName": "Membumi",
+      "description": "Setiap keputusan desain dan teknologi berangkat dari kenyataan kerja sehari-hari, bukan sekadar mengikuti tren sesaat."
+    },
+    {
+      "name": "Reliable",
+      "idName": "Dapat diandalkan",
+      "description": "Kami menyampaikan status produk, ruang lingkup, dan keterbatasan secara jujur agar kerja sama berdiri di atas kepercayaan."
+    },
+    {
+      "name": "Curious",
+      "idName": "Selalu ingin tahu",
+      "description": "Terbuka menguji cara baru, mendengarkan umpan balik pengguna, dan membedah masalah hingga ke akarnya."
+    },
+    {
+      "name": "Collaborative",
+      "idName": "Kolaboratif",
+      "description": "Membangun bersama pelaku usaha, lembaga, dan komunitas — bukan bekerja di menara gading."
+    },
+    {
+      "name": "Adaptive",
+      "idName": "Adaptif",
+      "description": "Merancang perangkat lunak yang mampu tumbuh bertahap mengikuti perubahan skala dan kebutuhan lapangan."
+    }
+  ]
+}
