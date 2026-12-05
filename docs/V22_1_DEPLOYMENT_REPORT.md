@@ -1,7 +1,7 @@
 # Deployment Report — Tani Code Website V2.2.1
 
 Tanggal laporan: 2026-12-05  
-Status keseluruhan: **GitHub Push Selesai & Terverifikasi — Menunggu Persetujuan OAuth Pemilik untuk Pages CMS & Cloudflare Workers Builds**
+Status keseluruhan: **LIVE & END-TO-END VERIFIED (GitHub + Pages CMS + Cloudflare Workers Builds)**
 
 ---
 
@@ -10,76 +10,87 @@ Status keseluruhan: **GitHub Push Selesai & Terverifikasi — Menunggu Persetuju
 - Visibilitas: Public
 
 ## 2. Branch Produksi
-- `main` (terverifikasi sebagai `defaultBranchRef` di GitHub)
+- `main` (`defaultBranchRef` di GitHub)
 
 ## 3. Git Status
-- Working tree bersih setelah initial commit & push (`On branch main`, `Your branch is up to date with 'origin/main'`).
+- Bersih dan sinkron dengan `origin/main` setelah menarik commit Pages CMS dan menyelaraskan nama Worker.
 
-## 4. Commit Terakhir (Initial V2.2 Push)
-- Hash: `31561fb5fe3f7b72b2066a124bbcb9b30060c17c` (`31561fb`)
-- Pesan: `Initial commit: Tani Code Website V2.2` (94 file, 10.195 baris)
+## 4. Commit Terakhir
+- `f2e5690` — `chore: align wrangler worker name to tanicode`
+- `2f2dcf4` — `Update data/site-settings.json (via Pages CMS)` (2026-12-05 11:55:57 +0700)
+- `e1b3189` — `docs: add V2.2.1 deployment report and owner operations guide`
+- `31561fb` — `Initial commit: Tani Code Website V2.2`
 
 ## 5. Push Status
-- **Berhasil** (`git push -u origin main`, tanpa `--force`).
-- Terverifikasi melalui `git ls-remote origin` dan `gh api repos/angga2103/tanicode/contents/.pages.yml` serta `wrangler.jsonc`.
+- **Berhasil & Terverifikasi** (`git push origin main`, tanpa `--force`).
 
 ## 6. Security Pre-Push Result
-- `.gitignore` dibuat sebelum `git init` (mengecualikan `node_modules/`, `dist/`, `.env*`, `*.pem`, `*.key`, `.wrangler/`, file log/OS).
-- Pemindaian file rahasia dan pola token (`ghp_`, `gho_`, `github_pat_`, `BEGIN PRIVATE KEY`, `AIza...`, `sk-...`): **0 temuan**.
-- Pemindaian file biner (`.apk`, `.exe`, `.msi`, `.zip`, dll.) di `public/`: **0 temuan**.
-- Status 2FA GitHub: `gh api user` mengembalikan `two_factor_authentication: null` (token CLI tidak memiliki izin membaca status 2FA). **Tidak dapat dipastikan aktif** — pemilik diminta memeriksa dan mengaktifkan 2FA di https://github.com/settings/security.
+- `.gitignore` mengecualikan `node_modules/`, `dist/`, `.env*`, `*.pem`, `*.key`, `.wrangler/`.
+- Pemindaian file rahasia, pola token, dan file biner di `public/`: **0 temuan**.
+- Status 2FA GitHub: tidak dapat dibaca via API token CLI (`two_factor_authentication: null`); pemilik tetap disarankan memastikan 2FA aktif di `https://github.com/settings/security`.
 
 ## 7. Pages CMS Connection Status
-- **WAITING FOR OWNER APPROVAL** — Koneksi OAuth ke `https://app.pagescms.org/` memerlukan persetujuan login GitHub dan instalasi GitHub App oleh pemilik secara langsung (agen tidak memiliki akses sesi browser login pemilik dan tidak boleh membaca password/cookie/OTP).
+- **VERIFIED & CONNECTED** — `https://app.pagescms.org/github/angga2103/tanicode/main` terhubung resmi ke repository `angga2103/tanicode` branch `main`.
 
 ## 8. CMS Collection Verification
-- `.pages.yml` sudah terverifikasi ada di branch `main` GitHub (`sha: 58774ab2b84012d935ee1167e44652f8ba2cf4e1`, 14.372 bytes) dan lulus validasi sintaks YAML serta kecocokan path lokal (8 koleksi/file + 4 media library + `settings.content.merge: true`).
-- Verifikasi tampilan koleksi di UI `https://app.pagescms.org/`: **Menunggu persetujuan OAuth pemilik**.
+- Seluruh **8 koleksi/file** (`Products`, `Journal Posts`, `Announcements`, `Academy Programs`, `Site Settings`, `Services`, `About Page Content`, `Community Page Content`) dan **4 media library** (`Product Images`, `Journal Images`, `Academy Images`, `Brand Media`) terbaca utuh di UI Pages CMS.
 
 ## 9. First Save Test Result
-- **NOT STARTED** — Menunggu Pages CMS terhubung ke `angga2103/tanicode` branch `main`.
+- **VERIFIED** — Pemilik mengedit `Site Settings` melalui Pages CMS (`contactEmail: "admin@tanicode.com"`, `whatsappNumber: "6281775700114"`) dan menyimpan langsung ke `main`.
+- Verifikasi `settings.content.merge: true`: field internal yang tidak ditampilkan di formulir CMS (`brandName`, `positioning`, `primarySlogan`, `supportingSlogan`, `location`) tetap utuh 100% di `data/site-settings.json`.
 
-## 10. GitHub Commit Verification (Dari Pages CMS)
-- **NOT STARTED** — Akan diverifikasi segera setelah uji simpan pertama di Pages CMS selesai.
+## 10. GitHub Commit Verification
+- **VERIFIED** — Commit `2f2dcf46fccfdb6dfb631f2b989fded6f9084381` (`Update data/site-settings.json (via Pages CMS)`) hanya mengubah `data/site-settings.json` (`1 file changed, 4 insertions(+), 4 deletions(-)`).
 
 ## 11. Cloudflare Worker Name
-- `tani-code-website` (cocok dengan field `"name": "tani-code-website"` di `wrangler.jsonc`).
+- `tanicode` (diselaraskan pada `wrangler.jsonc` melalui commit `f2e5690`).
 
 ## 12. Cloudflare Git Connection Status
-- **WAITING FOR OWNER APPROVAL** — Tidak ada kredensial atau sesi Cloudflare di lingkungan lokal. Memerlukan login pemilik di `https://dash.cloudflare.com/` dan persetujuan Cloudflare GitHub App khusus untuk repository `angga2103/tanicode`.
+- **VERIFIED & CONNECTED** — Terhubung ke `angga2103/tanicode` branch `main` pada Cloudflare Workers & Pages.
 
-## 13. Build Configuration (Siap Diterapkan di Cloudflare Workers Builds)
-- **Repository**: `angga2103/tanicode`
+## 13. Build Configuration
+- **Worker name**: `tanicode`
 - **Production branch**: `main`
-- **Build command**: `npm run build`
+- **Build command**: `npm run build` (otomatis menjalankan `scripts/validate-content.mjs` lalu `vite build`)
 - **Deploy command**: `npx wrangler deploy`
-- **Preview command**: `npx wrangler preview`
-- **Root directory**: `/`
 - **Assets directory (`wrangler.jsonc`)**: `./dist`
 - **SPA fallback (`wrangler.jsonc`)**: `not_found_handling: "single-page-application"`
+- **Preview URL**: `*-tanicode.rayyan-kontak.workers.dev` (aktif)
 
 ## 14. Initial Deployment Status
-- **NOT STARTED** — Menunggu koneksi Cloudflare Workers Builds oleh pemilik.
+- **VERIFIED (Ready)** — Build dan deployment berhasil di Cloudflare Workers Builds.
 
 ## 15. Public Website URL
-- Belum tersedia (menunggu initial deployment Cloudflare Workers Builds).
+- **https://tanicode.rayyan-kontak.workers.dev**
 
-## 16. Direct-Route Test Results (Produksi)
-- **NOT STARTED** — Baru diuji pada `vite preview` lokal (lulus di `docs/V22_QA_REPORT.md`); pengujian langsung pada URL publik `workers.dev` akan dijalankan segera setelah URL produksi aktif.
+## 16. Direct-Route Test Results (Produksi Live)
+Diperiksa pada `2026-12-05T04:58:46Z` menggunakan HTTP GET langsung dan Google Chrome Headless (CDP) dengan hard reload:
 
-## 17. End-to-End Publishing Test (Pages CMS -> GitHub -> Cloudflare)
-- **NOT STARTED** — Menunggu koneksi Pages CMS dan Cloudflare Workers Builds selesai.
+| Rute | HTTP Status | Rendered `<h1>` | Overflow | Console Errors |
+| --- | --- | --- | --- | --- |
+| `/` | 200 OK | Teknologi yang membumi, dibangun untuk pekerjaan nyata. | Tidak | 0 |
+| `/produk` | 200 OK | Katalog produk Tani Code | Tidak | 0 |
+| `/produk/tani-pos` | 200 OK | Tani POS | Tidak | 0 |
+| `/produk/school-management` | 200 OK | Sistem Manajemen Sekolah & Pesantren | Tidak | 0 |
+| `/jurnal/mengapa-kami-mulai-dari-alur-kerja-bukan-fitur` | 200 OK | Mengapa kami memulai pengembangan dari alur kerja lapangan, bukan daftar fitur | Tidak | 0 |
+| `/akademi` | 200 OK | Akademi Tani Code: belajar teknologi lewat praktik yang membumi. | Tidak | 0 |
+| `/tentang` | 200 OK | Membumi di akar, jelas di kode. | Tidak | 0 |
+| `/komunitas` | 200 OK | Belajar dan membangun teknologi tidak harus berjalan sendiri. | Tidak | 0 |
+| `/kontak` | 200 OK | Mari mulai dari percakapan yang jelas. | Tidak | 0 |
+| `/halaman-tidak-ada` | 200 OK | Halaman yang Anda cari tidak tersedia. | Tidak | 0 |
+
+## 17. End-to-End Publishing Test
+- **VERIFIED** (`Pages CMS -> GitHub commit 2f2dcf4 -> Cloudflare Workers Builds -> https://tanicode.rayyan-kontak.workers.dev`):
+  - Footer publik menampilkan tautan `mailto:admin@tanicode.com` (`footerHasEmail: true`).
+  - Footer publik menampilkan tautan `https://wa.me/6281775700114` (`footerHasWhatsApp: true`).
+  - Halaman `/kontak` (setelah hard reload `ignoreCache: true`) menampilkan `admin@tanicode.com` dan tombol formulir otomatis beralih ke **`Kirim lewat email`**.
 
 ## 18. Remaining Manual Tasks
-1. Verifikasi & aktifkan 2FA GitHub di `https://github.com/settings/security`.
-2. Hubungkan `angga2103/tanicode` (branch `main`) di `https://app.pagescms.org/` dengan izin GitHub App hanya untuk repository tersebut.
-3. Hubungkan `angga2103/tanicode` di `https://dash.cloudflare.com/` -> **Workers & Pages** -> **Create** -> **Workers** -> **Connect with Git** dengan konfigurasi pada Bagian 13.
+- Opsional: Pastikan 2FA GitHub aktif di `https://github.com/settings/security`.
+- Opsional: Hubungkan custom domain resmi (misalnya `tanicode.com`) melalui tab **Domains -> Add Domain** di Cloudflare Worker `tanicode` saat domain siap.
 
 ## 19. Known Issues
-- Tidak ada kendala teknis pada source code, validasi konten, build produksi, `.pages.yml`, maupun `wrangler.jsonc`.
-- Satu-satunya penghambat penyelesaian Phase E–H secara otomatis adalah kebutuhan otorisasi OAuth akun pemilik pada Pages CMS dan Cloudflare Dashboard.
+- Tidak ada kendala teknis aktif. Seluruh alur publikasi, validasi konten, SPA fallback, dan tampilan visual berjalan normal.
 
 ## 20. Exact Next Action Required from Owner
-1. **Pages CMS**: Buka `https://app.pagescms.org/`, masuk dengan GitHub `angga2103`, izinkan akses hanya ke `angga2103/tanicode`, pilih branch `main`, lalu pastikan seluruh koleksi muncul.
-2. **Cloudflare**: Buka `https://dash.cloudflare.com/` -> **Workers & Pages** -> buat Worker `tani-code-website` via GitHub integration (`angga2103/tanicode`, branch `main`, build `npm run build`, deploy `npx wrangler deploy`, preview `npx wrangler preview`), lalu jalankan initial deployment.
-3. Setelah keduanya terhubung, kirimkan URL `workers.dev` yang terbentuk di chat agar saya dapat langsung menjalankan verifikasi Phase G (direct-route & hard refresh) dan memandu/memverifikasi uji end-to-end Phase H.
+- Tidak ada tindakan wajib lagi untuk V2.2.1 — website sudah live dan siap dikelola harian melalui **Pages CMS** mengikuti `docs/OWNER_OPERATIONS_GUIDE.md`.
