@@ -1,10 +1,23 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export function ProductBlueprint({ product }) {
   const steps = product.workflowSteps || [];
+  const [inView, setInView] = useState(true);
+  const figureRef = useRef(null);
+
+  useEffect(() => {
+    const el = figureRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <figure className="blueprint-box">
+    <figure ref={figureRef} className={inView ? 'blueprint-box' : 'blueprint-box is-paused'}>
       <figcaption className="blueprint-header">
         <span className="mono-tag">{product.code} / alur-operasional</span>
         <span className="blueprint-caption">Skema alur kerja inti yang sedang dikembangkan</span>

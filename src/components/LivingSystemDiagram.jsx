@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const NODES = [
   {
@@ -35,10 +35,47 @@ const NODES = [
 
 export function LivingSystemDiagram() {
   const [activeId, setActiveId] = useState('code');
+  const [inView, setInView] = useState(true);
+  const panelRef = useRef(null);
+  const nodeRefs = useRef([]);
   const activeNode = NODES.find((n) => n.id === activeId) || NODES[1];
 
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleNodeKeyDown = (event, index, nodeId) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      setActiveId(nodeId);
+      return;
+    }
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      const next = (index + 1) % NODES.length;
+      setActiveId(NODES[next].id);
+      nodeRefs.current[next]?.focus();
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const prev = (index - 1 + NODES.length) % NODES.length;
+      setActiveId(NODES[prev].id);
+      nodeRefs.current[prev]?.focus();
+    }
+  };
+
   return (
-    <div className="living-panel" aria-label="Diagram ekosistem Living Systems Tani Code">
+    <div
+      ref={panelRef}
+      className={inView ? 'living-panel' : 'living-panel is-paused'}
+      aria-label="Diagram ekosistem Living Systems Tani Code"
+    >
       <div className="living-panel-head">
         <span className="mono-tag">living-systems.map</span>
         <span className="living-panel-sub">Pilih simpul untuk membaca keterkaitannya</span>
@@ -124,18 +161,16 @@ export function LivingSystemDiagram() {
           Cultivated with care
         </text>
 
-        {NODES.map((node) => {
+        {NODES.map((node, index) => {
           const isSelected = node.id === activeId;
           return (
             <g
               key={node.id}
-              onClick={() => setActiveId(node.id)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveId(node.id);
-                }
+              ref={(el) => {
+                nodeRefs.current[index] = el;
               }}
+              onClick={() => setActiveId(node.id)}
+              onKeyDown={(e) => handleNodeKeyDown(e, index, node.id)}
               tabIndex={0}
               role="button"
               aria-pressed={isSelected}

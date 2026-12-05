@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link, navigate } from '../components/Router';
 import { ContactBand } from '../components/ContactBand';
@@ -12,6 +12,22 @@ import {
 } from '../services/contentRepository';
 import { NotFoundPage } from './NotFoundPage';
 
+const CATEGORY_TONE_MAP = {
+  'product-journal': 'product-journal',
+  'behind-the-build': 'behind-the-build',
+  'code-in-practice': 'code-in-practice',
+  'from-the-field': 'from-the-field',
+};
+
+function normalizeCategorySlug(category) {
+  const slug = String(category || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return CATEGORY_TONE_MAP[slug] || 'default';
+}
+
 function getQuerySlug() {
   const params = new URLSearchParams(window.location.search);
   return params.get('artikel') || '';
@@ -21,6 +37,7 @@ export function JournalPage({ initialSlug = '' }) {
   const posts = getPublishedPosts();
   const categories = getPostCategories();
   const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const articleBodyRef = useRef(null);
 
   const resolvedSlug = initialSlug || getQuerySlug();
 
@@ -36,13 +53,11 @@ export function JournalPage({ initialSlug = '' }) {
     }
 
     const relatedPosts = getRelatedPosts(activeEntry, 2);
-    const toneSlug = String(activeEntry.category || 'default')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-');
+    const toneSlug = normalizeCategorySlug(activeEntry.category);
 
     return (
       <>
-        <ReadingProgressBar tone={toneSlug} />
+        <ReadingProgressBar tone={toneSlug} targetRef={articleBodyRef} />
         <article className={`article-view article-tone-${toneSlug}`}>
           <div className="container article-container">
             <Link to="/jurnal" className="back-crumb">
@@ -77,7 +92,7 @@ export function JournalPage({ initialSlug = '' }) {
               </figure>
             )}
 
-            <div className="article-body">
+            <div ref={articleBodyRef} className="article-body">
               <MarkdownContent content={activeEntry.body} />
             </div>
 

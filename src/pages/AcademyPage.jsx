@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Link } from '../components/Router';
 import { ContactBand } from '../components/ContactBand';
@@ -11,8 +11,28 @@ import {
 export function AcademyPage() {
   const programs = getPublishedAcademyPrograms();
   const [selectedSlug, setSelectedSlug] = useState(programs[0]?.slug || '');
+  const tabRefs = useRef([]);
   const activeProgram =
     programs.find((item) => item.slug === selectedSlug) || programs[0] || null;
+
+  const handleTabKeyDown = (event, index) => {
+    if (programs.length === 0) return;
+    let nextIndex = null;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % programs.length;
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + programs.length) % programs.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = programs.length - 1;
+    }
+    if (nextIndex !== null) {
+      event.preventDefault();
+      setSelectedSlug(programs[nextIndex].slug);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   return (
     <>
@@ -53,17 +73,22 @@ export function AcademyPage() {
           {activeProgram ? (
             <div className="syllabus-layout">
               <div className="track-selector" role="tablist" aria-label="Pilih jalur belajar">
-                {programs.map((program) => {
+                {programs.map((program, index) => {
                   const isSelected = program.slug === activeProgram.slug;
                   return (
                     <button
                       key={program.slug}
+                      ref={(el) => {
+                        tabRefs.current[index] = el;
+                      }}
                       type="button"
                       role="tab"
                       id={`tab-${program.slug}`}
+                      tabIndex={isSelected ? 0 : -1}
                       aria-selected={isSelected}
                       aria-controls={`panel-${program.slug}`}
                       onClick={() => setSelectedSlug(program.slug)}
+                      onKeyDown={(e) => handleTabKeyDown(e, index)}
                       className={isSelected ? 'track-tab is-active' : 'track-tab'}
                     >
                       <span className="mono-tag">{program.code || program.slug}</span>
@@ -80,6 +105,7 @@ export function AcademyPage() {
                 key={activeProgram.slug}
                 id={`panel-${activeProgram.slug}`}
                 role="tabpanel"
+                tabIndex={0}
                 aria-labelledby={`tab-${activeProgram.slug}`}
                 className="syllabus-detail panel-reveal"
               >
