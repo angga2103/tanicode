@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link, navigate } from '../components/Router';
 import { ContactBand } from '../components/ContactBand';
+import { ReadingProgressBar } from '../components/ReadingProgressBar';
 import { MarkdownContent } from '../utils/markdown';
 import {
   getPublishedPosts,
@@ -35,17 +36,21 @@ export function JournalPage({ initialSlug = '' }) {
     }
 
     const relatedPosts = getRelatedPosts(activeEntry, 2);
+    const toneSlug = String(activeEntry.category || 'default')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-');
 
     return (
       <>
-        <article className="article-view">
+        <ReadingProgressBar tone={toneSlug} />
+        <article className={`article-view article-tone-${toneSlug}`}>
           <div className="container article-container">
             <Link to="/jurnal" className="back-crumb">
               <ArrowLeft size={16} aria-hidden="true" />
               Kembali ke indeks jurnal
             </Link>
 
-            <header className="article-header">
+            <header className="article-header article-header-accented panel-reveal">
               <div className="article-meta">
                 <time className="mono-tag" dateTime={activeEntry.publicationDate}>
                   {activeEntry.publicationDate}

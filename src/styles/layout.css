@@ -236,6 +236,8 @@
 .home-hero {
   padding: 64px 0 72px;
   border-bottom: 1px solid var(--border-hairline);
+  background-image: radial-gradient(rgba(38, 57, 75, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .home-hero-grid {
@@ -1980,5 +1982,147 @@
 
   .release-meta-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Contextual Motion & Character Polish (website-character-and-motion)
+   ========================================================= */
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes feedbackDash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 40;
+  }
+}
+
+@keyframes gentleHalo {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.living-path,
+.living-node-circle {
+  transition: stroke 0.22s ease, fill 0.22s ease, r 0.22s ease;
+}
+
+.living-flow-pulse {
+  animation: flowDash 4.2s linear infinite;
+  opacity: 0.72;
+}
+
+.living-feedback-flow,
+.blueprint-feedback-flow {
+  animation: feedbackDash 8s linear infinite;
+}
+
+.living-node-halo {
+  animation: gentleHalo 3.6s ease-in-out infinite;
+}
+
+.panel-reveal {
+  animation: panelReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dossier-row {
+  border-left: 3px solid transparent;
+  padding-left: 0;
+  transition: border-color 0.18s ease, padding-left 0.18s ease, background-color 0.18s ease;
+}
+
+.dossier-row:hover,
+.dossier-row:focus-within {
+  border-left-color: var(--color-olive);
+  padding-left: 16px;
+  background-color: rgba(250, 249, 245, 0.65);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Reading Progress Bar for Journal Articles */
+.reading-progress-track {
+  position: sticky;
+  top: 76px;
+  z-index: 35;
+  height: 3px;
+  width: 100%;
+  background-color: rgba(37, 42, 39, 0.08);
+  pointer-events: none;
+}
+
+.reading-progress-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--color-olive);
+  transform-origin: left center;
+  transition: transform 0.08s linear;
+}
+
+/* Context-Aware Journal Category Accents (Strictly within 5 Core Colors) */
+.article-header-accented {
+  padding-left: 20px;
+  border-left: 4px solid var(--color-olive);
+}
+
+.article-tone-behind-the-build .article-header-accented {
+  border-left-color: var(--color-amber);
+}
+
+.reading-progress-track.tone-behind-the-build .reading-progress-fill {
+  background-color: var(--color-amber);
+}
+
+.article-tone-code-in-practice .article-header-accented {
+  border-left-color: var(--color-slate);
+}
+
+.reading-progress-track.tone-code-in-practice .reading-progress-fill {
+  background-color: var(--color-slate);
+}
+
+.article-tone-from-the-field .article-header-accented {
+  border-left-color: var(--color-olive-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .living-flow-pulse,
+  .living-feedback-flow,
+  .blueprint-feedback-flow,
+  .living-node-halo,
+  .panel-reveal {
+    animation: none !important;
+  }
+
+  .dossier-row,
+  .reading-progress-fill {
+    transition: none !important;
   }
 }

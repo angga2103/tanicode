@@ -77,10 +77,11 @@ export function AcademyPage() {
               </div>
 
               <article
+                key={activeProgram.slug}
                 id={`panel-${activeProgram.slug}`}
                 role="tabpanel"
                 aria-labelledby={`tab-${activeProgram.slug}`}
-                className="syllabus-detail"
+                className="syllabus-detail panel-reveal"
               >
                 <div className="syllabus-meta">
                   <span className="mono-tag">{activeProgram.code || activeProgram.slug}</span>

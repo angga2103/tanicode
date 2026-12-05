@@ -48,6 +48,7 @@ export function ProductBlueprint({ product }) {
           strokeWidth="1.8"
           strokeDasharray="5 5"
           fill="none"
+          className="blueprint-feedback-flow"
         />
         <polygon points="119,150 124,141 129,150" fill="#D99A38" />
         <text

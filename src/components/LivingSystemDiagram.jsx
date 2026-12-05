@@ -69,19 +69,42 @@ export function LivingSystemDiagram() {
           fill="none"
           stroke={activeId === 'field' || activeId === 'code' ? '#D99A38' : 'rgba(243,241,233,0.28)'}
           strokeWidth={activeId === 'field' || activeId === 'code' ? '2.4' : '1.5'}
+          className="living-path"
         />
+        {(activeId === 'field' || activeId === 'code') && (
+          <path
+            d="M 96 214 C 122 142, 174 112, 240 112"
+            fill="none"
+            stroke="#F3F1E9"
+            strokeWidth="2"
+            strokeDasharray="6 18"
+            className="living-flow-pulse"
+          />
+        )}
         <path
           d="M 240 112 C 306 112, 358 142, 384 214"
           fill="none"
           stroke={activeId === 'code' || activeId === 'people' ? '#D99A38' : 'rgba(243,241,233,0.28)'}
           strokeWidth={activeId === 'code' || activeId === 'people' ? '2.4' : '1.5'}
+          className="living-path"
         />
+        {(activeId === 'code' || activeId === 'people') && (
+          <path
+            d="M 240 112 C 306 112, 358 142, 384 214"
+            fill="none"
+            stroke="#F3F1E9"
+            strokeWidth="2"
+            strokeDasharray="6 18"
+            className="living-flow-pulse"
+          />
+        )}
         <path
           d="M 96 214 C 190 256, 290 256, 384 214"
           fill="none"
           stroke={activeId === 'field' || activeId === 'people' ? '#8FB07C' : 'rgba(143,176,124,0.32)'}
           strokeWidth="1.8"
           strokeDasharray="5 5"
+          className="living-feedback-flow"
         />
 
         {/* Subtle root anchor lines below bottom nodes */}
@@ -119,6 +142,17 @@ export function LivingSystemDiagram() {
               aria-label={`${node.label}: ${node.short}`}
               className="living-node"
             >
+              {isSelected && (
+                <circle
+                  cx={node.cx}
+                  cy={node.cy}
+                  r="36"
+                  fill="none"
+                  stroke="rgba(217, 154, 56, 0.35)"
+                  strokeWidth="1.2"
+                  className="living-node-halo"
+                />
+              )}
               <circle
                 cx={node.cx}
                 cy={node.cy}
@@ -126,6 +160,7 @@ export function LivingSystemDiagram() {
                 fill={isSelected ? '#536B45' : '#1E2E3D'}
                 stroke={isSelected ? '#D99A38' : 'rgba(243,241,233,0.4)'}
                 strokeWidth={isSelected ? '2.5' : '1.4'}
+                className="living-node-circle"
               />
               <circle
                 cx={node.cx}
